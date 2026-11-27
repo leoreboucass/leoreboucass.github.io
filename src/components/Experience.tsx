@@ -124,17 +124,48 @@ export default function Experience() {
                   {t.experienceSection.educationTitle}
                 </p>
                 <ul className="flex flex-col">
-                  {t.education.map((item, index) => (
-                    <li
-                      key={item.course}
-                      className={`flex flex-wrap items-start justify-between gap-x-6 gap-y-1 py-[7px] text-[13.5px] leading-[1.7] ${
-                        index > 0 ? 'border-t border-line' : ''
-                      }`}
-                    >
-                      <span className="font-medium text-ink">{item.course}</span>
-                      <span className="text-muted">{item.period}</span>
-                    </li>
-                  ))}
+                  {t.education.map((item, index) => {
+                    const row = (
+                      <>
+                        <span className="font-medium text-ink transition-colors group-hover:text-accent">
+                          {item.course}
+                          {item.certificate && (
+                            <img
+                              src={iconArrowRight}
+                              alt=""
+                              width={12}
+                              height={12}
+                              className="ml-1.5 inline-block size-3 align-[-1px] opacity-0 transition-opacity group-hover:opacity-100"
+                            />
+                          )}
+                        </span>
+                        <span className="text-muted">{item.period}</span>
+                      </>
+                    )
+
+                    // A borda fica no <li>, para o link não ocupar a linha divisória.
+                    const rowClass =
+                      'flex flex-wrap items-start justify-between gap-x-6 gap-y-1 py-[7px] text-[13.5px] leading-[1.7]'
+
+                    return (
+                      <li key={item.course} className={index > 0 ? 'border-t border-line' : ''}>
+                        {/* Curso com certificado vira link; o resto fica só texto. */}
+                        {item.certificate ? (
+                          <a
+                            href={item.certificate}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            aria-label={t.experienceSection.certificate(item.course)}
+                            className={`group ${rowClass}`}
+                          >
+                            {row}
+                          </a>
+                        ) : (
+                          <div className={rowClass}>{row}</div>
+                        )}
+                      </li>
+                    )
+                  })}
                 </ul>
               </div>
             </div>

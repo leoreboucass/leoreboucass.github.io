@@ -25,15 +25,32 @@ export default function ProjectCard({
         className="flex h-[220px] items-center justify-center overflow-hidden rounded-[14px] sm:h-[280px] lg:h-[344px]"
         style={{ background: visual.background }}
       >
-        <img
-          src={art.src}
-          alt={copy.artAlt}
-          width={art.width}
-          height={art.height}
-          loading="lazy"
-          className="max-h-[80%] max-w-[85%] object-contain"
-          style={{ width: art.width, height: art.height }}
-        />
+        {art.fill ? (
+          /*
+            Capa de estudo de caso: cabe inteira no card, e as faixas que sobram
+            ficam na mesma cor do fundo da arte — cortar comeria o título dela.
+          */
+          <img
+            src={art.src}
+            srcSet={art.srcSet}
+            sizes="(min-width: 1228px) 577px, (min-width: 768px) 47vw, calc(100vw - 74px)"
+            alt={copy.artAlt}
+            width={art.width}
+            height={art.height}
+            loading="lazy"
+            className="size-full object-contain"
+          />
+        ) : (
+          <img
+            src={art.src}
+            alt={copy.artAlt}
+            width={art.width}
+            height={art.height}
+            loading="lazy"
+            className="max-h-[80%] max-w-[85%] object-contain"
+            style={{ width: art.width, height: art.height }}
+          />
+        )}
       </div>
 
       <div className="flex flex-col gap-3.5 px-[9px] pt-[18px] pb-5">

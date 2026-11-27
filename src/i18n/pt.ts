@@ -51,36 +51,44 @@ export const pt = {
 
   projectsSection: {
     eyebrow: '// Projetos',
-    title: 'Design claro. Execução impecável.',
+    title: 'Meus projetos selecionados.',
     lead: 'Projetos selecionados que mostram como ideias viram sites modernos e funcionais, com um conceito bem definido, bom design e uma implementação que funciona em qualquer tela.',
   },
 
   projects: {
     bikcraft: {
-      tag: 'Web Design',
+      tag: 'Web Design, UI Design, HTML e CSS',
       title: 'Bikcraft',
       description: 'Projeto criado em curso de uma loja conceitual de bicicletas artesanais e elétricas.',
       artAlt: 'Logotipo Bikcraft',
     },
     pulsar: {
-      tag: 'Web Design, Redesign',
+      tag: 'Web Design, UI Design, Landing page, Projeto conceitual',
       title: 'Pulsar X2 Bruce Lee ed.',
       description:
         'Página moderna e minimalista para apresentar o mouse Pulsar X2 em sua edição limitada do Bruce Lee.',
       artAlt: 'Logotipos Pulsar e Bruce Lee',
     },
     ckAutoCare: {
-      tag: 'Mobile Design, Web Design',
+      tag: 'UX Design, UI Design, App e site, Arquitetura de informação',
       title: 'CK Auto Care',
       description:
         'Aplicativo e site criados para agendamento de serviços de mecânica, lavagem e estética para carros.',
       artAlt: 'Logotipo CK Auto Care',
     },
     smartly: {
-      tag: 'Mobile App, Design System',
+      tag: 'UI Design, Design System, App mobile, IoT',
       title: 'SmartLy Brasil',
       description: 'App de automação residencial e corporativa para dispositivos inteligentes.',
       artAlt: 'Logotipo SmartLy',
+    },
+    sobrou: {
+      tag: 'UX Research, UI Design, Teste de usabilidade, Android',
+      title: 'Sobrou',
+      description:
+        'Um app para quem vende como renda extra saber quanto o negócio deixou no mês. Pesquisa, UI e teste com 6 pessoas.',
+      artAlt:
+        'Três telas do app Sobrou sobre fundo azul: Fiado, Início com R$ 188,00 que sobraram em novembro e Nova venda.',
     },
   } as Record<ProjectId, ProjectCopy>,
 
@@ -105,7 +113,8 @@ export const pt = {
   services: {
     ux: {
       title: 'UX & Estrutura',
-      description: 'Fluxos, arquitetura das telas e wireframes, para o produto fazer sentido antes de ganhar cor.',
+      description:
+        'Pesquisa, fluxos, arquitetura das telas, wireframes e testes, para o produto fazer sentido antes de ganhar cor.',
     },
     ui: {
       title: 'UI Design no Figma',
@@ -164,6 +173,7 @@ export const pt = {
     lead: 'Uma linha do tempo curta dos times e projetos em que trabalhei, com o que eu entreguei na prática.',
     cta: 'Ver perfil no LinkedIn',
     educationTitle: 'Formação',
+    certificate: (course: string) => `Ver o certificado de ${course}`,
   },
 
   experience: [
@@ -198,11 +208,27 @@ export const pt = {
 
   education: [
     { course: 'Ciência da Computação — UNICURITIBA', period: '2022 — Cursando' },
-    { course: 'Google UX Design — Coursera', period: 'Cursando' },
-    { course: 'Neurociência Aplicada a UX — UDEMY', period: '2026' },
-    { course: 'Arquitetura de Informação: da Pesquisa até a Entrega Final — UDEMY', period: '2026' },
-    { course: 'UX Writing — ENAP', period: '2025' },
-    { course: 'Advanced UI Design — Origamid', period: '2023' },
+    {
+      course: 'Google UX Design — Coursera',
+      period: '2026',
+      certificate: '/certificados/google-ux-design-coursera.pdf',
+    },
+    {
+      course: 'Neurociência Aplicada a UX — UDEMY',
+      period: '2026',
+      certificate: '/certificados/neurociencia-aplicada-a-ux-udemy.pdf',
+    },
+    {
+      course: 'Arquitetura de Informação: da Pesquisa até a Entrega Final — UDEMY',
+      period: '2026',
+      certificate: '/certificados/arquitetura-de-informacao-udemy.pdf',
+    },
+    { course: 'UX Writing — ENAP', period: '2025', certificate: '/certificados/ux-writing-enap.pdf' },
+    {
+      course: 'Advanced UI Design — Origamid',
+      period: '2023',
+      certificate: '/certificados/ui-design-avancado-origamid.pdf',
+    },
   ] as EducationEntry[],
 
   /** Bloco de contato da home: canais diretos, sem formulário. */
@@ -261,6 +287,7 @@ export const pt = {
     category: 'Categoria',
     role: 'Função',
     year: 'Ano',
+    prototype: 'Ver protótipo',
     next: 'Próximo projeto',
     view: 'Ver projeto',
     notFound: {
@@ -277,7 +304,6 @@ export const pt = {
       coverAlt:
         'Página inicial do site da Bikcraft, com o título “bicicletas feitas sob medida” sobre fundo preto e a foto de uma bicicleta escura à direita',
       description: [
-        'Design de produto do app que centraliza o controle de iluminação, calefação, sensores, painéis, cenários e integrações com assistentes de voz. Atuei como único UI/UX Designer do produto por 3 anos, responsável por toda funcionalidade nova entregue no período, do design system aos fluxos.',
         'Construí a interface com HTML semântico e CSS puro, usando CSS Grid para as estruturas principais e um sistema de variáveis para cores e espaçamentos. Os formulários de contato e orçamento foram feitos com validação nativa e estados de foco acessíveis, e os ícones são SVGs inline para reduzir requisições. O JavaScript cuida do menu mobile e das animações de entrada dos elementos ao rolar a página.',
       ],
     },
@@ -309,6 +335,183 @@ export const pt = {
       coverAlt: 'Logotipo SmartLy sobre fundo cinza claro',
       description: [
         'Design de produto do app que centraliza o controle de iluminação, calefação, sensores, painéis, cenários e integrações com assistentes de voz. Atuei como único UI/UX Designer do produto por 3 anos, responsável por toda funcionalidade nova entregue no período, do design system aos fluxos.',
+      ],
+    },
+    sobrou: {
+      category: 'UX Research, UI Design',
+      role: 'Product Designer',
+      coverAlt:
+        'Três telas do app Sobrou sobre fundo azul: Fiado, Início com R$ 188,00 que sobraram em novembro e Nova venda.',
+      description: [
+        'App Android para quem vende como renda extra descobrir quanto o negócio deixou no mês, sem planilha. O projeto passou por pesquisa, definição, wireframes, alta fidelidade e dois testes de usabilidade com 6 pessoas, que derrubaram de 72 para 16 segundos o tempo para registrar um fiado pago.',
+      ],
+      blocks: [
+        {
+          label: '// O desafio',
+          title: 'Vender é fácil. Saber se sobrou dinheiro, não.',
+          paragraphs: [
+            'A Camila vende brownies para os colegas nas horas vagas de um emprego CLT. Anotava tudo num caderno e parou quando as vendas caíram. Com o dinheiro do negócio misturado ao de casa, ela não sabia quanto tinha sobrado no mês e chegou a precisar de um empréstimo.',
+            'Não é um caso isolado: 61% dos pequenos negócios pagam despesas da empresa com a conta pessoal (Sebrae). Os apps que analisei não ajudam: os de finanças pessoais não entendem vendas, e os de vendas não registram gastos.',
+          ],
+        },
+        {
+          label: '// Pesquisa',
+          title: 'O concorrente real é o caderno.',
+          paragraphs: [
+            'Fiz uma entrevista em profundidade com uma vendedora de brownies, cruzei com dados do Sebrae e avaliei Organizze, Kyte e Mobills no papel dela. Só 1 em cada 5 pequenos negócios usa aplicativo; o resto controla no caderno, na planilha ou de cabeça.',
+            'Como foi uma única entrevista, os achados indicam direções, não padrões.',
+          ],
+          stats: [
+            { value: '61%', label: 'pagam despesas do negócio com a conta pessoal' },
+            { value: '5 em 10', label: 'têm controle financeiro precário' },
+            { value: '0 de 3', label: 'apps analisados mostram o lucro do negócio de forma clara' },
+          ],
+        },
+        {
+          label: '// Processo',
+          title: 'Como eu cheguei nesse desenho.',
+          steps: [
+            {
+              title: 'Pesquisa e concorrentes',
+              description:
+                'Uma entrevista em profundidade, dados do Sebrae e avaliação heurística de 3 apps no papel da persona.',
+            },
+            {
+              title: 'Definição',
+              description:
+                'Proto-persona, jornada, perguntas “como poderíamos…”, 5 princípios de design e metas de tempo para o teste.',
+            },
+            {
+              title: 'Ideação',
+              description:
+                '20 ideias priorizadas por impacto e esforço; o MVP ficou com vender, gastar, ver o que sobrou e controlar o fiado.',
+            },
+            {
+              title: 'Wireframes e alternativas',
+              description: 'Cinco fluxos em baixa fidelidade e quatro versões da tela inicial antes de escolher uma.',
+            },
+            {
+              title: 'Teste e iteração',
+              description: 'Duas rodadas com 3 pessoas cada; a primeira achou o problema, a segunda confirmou a correção.',
+            },
+            {
+              title: 'Identidade e handoff',
+              description:
+                'Direção visual própria, design system em tokens, ilustrações e especificação para desenvolvimento.',
+            },
+          ],
+        },
+        {
+          label: '// Teste',
+          title: 'O que funcionou, e o que travou.',
+          paragraphs: [
+            'Na primeira rodada, 22 de 24 tarefas foram concluídas sem ajuda e a primeira venda saiu em 15 segundos (a meta era 60). O ponto fraco foi um só: registrar que alguém pagou o fiado levou 72 segundos de mediana, com nota de facilidade 4 de 7. Uma participante criou uma venda nova achando que estava registrando o pagamento.',
+          ],
+          images: [
+            {
+              key: 'resultados',
+              alt: 'Gráfico de barras: receber um fiado caiu de 72 para 16 segundos e a venda rápida de 5 para 4 segundos; cartões com 22 de 24 tarefas sem ajuda, 15 s na primeira venda, 4,5 vezes mais rápido e 1 termo estranhado.',
+              caption: 'Duas rodadas de teste, 3 pessoas em cada.',
+            },
+          ],
+        },
+        {
+          label: '// Antes e depois',
+          title: 'Uma correção, medida de novo.',
+          paragraphs: [
+            'Coloquei um botão “Recebi” ao lado de “Cobrar” em cada pessoa do fiado e um atalho na venda fiada para quem chega pelo caminho errado. Com 3 pessoas novas, a tarefa caiu para 16 segundos e a nota subiu para 7.',
+            'Com 3 pessoas por rodada não há significância estatística, mas a mudança é grande e consistente.',
+          ],
+          images: [
+            {
+              key: 'antesDepoisFiado',
+              alt: 'Antes e depois da aba Fiado e da venda fiada: depois, cada pessoa tem o botão Recebi e a venda fiada tem um link para Recebi fiado.',
+              caption: 'Antes e depois: fiado.',
+            },
+            {
+              key: 'antesDepoisInicio',
+              alt: 'Antes e depois do Início e da venda rápida: depois, Recebido e Gastos têm seta e o chip mostra 1× com uma dica.',
+              caption: 'Antes e depois: Início e venda rápida.',
+            },
+          ],
+        },
+        {
+          label: '// Telas',
+          title: 'Do primeiro uso ao fiado.',
+          paragraphs: [
+            '36 telas do app em alta fidelidade, incluindo perfil, edição, pagamento parcial, notificação, restauração e tema escuro, com protótipo navegável no Figma.',
+          ],
+          images: [
+            {
+              key: 'telasPrimeiroUso',
+              alt: 'Cinco telas do primeiro uso: boas-vindas, Início zerado com primeiros passos, primeira venda, venda anotada e pedido para entrar com a conta Google.',
+              caption: 'Primeiro uso.',
+            },
+            {
+              key: 'telasDiaADia',
+              alt: 'Cinco telas do dia a dia: Início, mês fraco, valores ocultos, venda rápida anotada e registros do mês.',
+              caption: 'Dia a dia.',
+            },
+            {
+              key: 'telasAnotar',
+              alt: 'Quatro telas de anotar: nova venda, venda fiada, escolher quem comprou e novo gasto.',
+              caption: 'Anotar venda e gasto.',
+            },
+            {
+              key: 'telasFiado',
+              alt: 'Quatro telas do fiado: lista de quem deve, cobrança pelo WhatsApp, escolher quem pagou e confirmar pagamento.',
+              caption: 'Fiado: cobrar e receber.',
+            },
+            {
+              key: 'telasCompletas',
+              alt: 'Sete telas: perfil e ajustes, editar venda, pagamento parcial, notificação de lembrete na tela de bloqueio, restaurar registros e Início e Fiado no tema escuro.',
+              caption: 'Telas novas e tema escuro.',
+            },
+          ],
+        },
+        {
+          label: '// Decisões',
+          title: 'Decisões que valem destacar.',
+          leadIns: [
+            {
+              lead: 'Fiado fica fora do que sobrou.',
+              rest: 'Venda fiada aparece como “a receber” e só entra no mês quando é paga. Os concorrentes somam dinheiro que ainda não está em mãos.',
+            },
+            {
+              lead: 'Nada é obrigatório na entrada.',
+              rest: 'O primeiro uso cai no Início, com sugestões opcionais; a conta Google é pedida só no terceiro registro, quando perder os dados passa a doer.',
+            },
+            {
+              lead: 'As metas do teste viraram critério de aceite.',
+              rest: 'A especificação para desenvolvimento usa os tempos medidos como limite: registrar um fiado pago em menos de 30 segundos, por exemplo.',
+            },
+          ],
+          stats: [
+            { value: '72 → 16 s', label: 'para registrar um fiado pago' },
+            { value: '4,0 → 7,0', label: 'na nota de facilidade dessa tarefa' },
+            { value: '15 s', label: 'para anotar a primeira venda' },
+          ],
+        },
+        {
+          label: '// Aprendizados',
+          title: 'O que eu aprendi.',
+          leadIns: [
+            {
+              lead: 'Entender não é o mesmo que conseguir fazer.',
+              rest: 'O teste mostrou que as pessoas liam corretamente o que era fiado, mas travavam na hora de registrar o pagamento. Testar só a leitura teria escondido o maior problema.',
+            },
+            {
+              lead: 'Menos participantes, mais rodadas.',
+              rest: 'Duas rodadas de 3 pessoas, com uma mudança no meio, me ensinaram mais do que uma rodada de 6 teria ensinado.',
+            },
+            {
+              lead: 'Identidade vem do produto.',
+              rest: 'A melhor ideia visual saiu do que o app faz (registrar), não de uma referência de estilo.',
+            },
+          ],
+          footnote:
+            '1 entrevista em profundidade, proto-personas como hipóteses e 6 participantes de teste no total. Os números mostram direção, não validade estatística.',
+        },
       ],
     },
   } as Record<ProjectId, ProjectPageCopy>,

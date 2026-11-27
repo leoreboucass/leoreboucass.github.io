@@ -37,6 +37,55 @@ export const BRAND = ['Leonardo', 'Rebouças']
 const gradient = (from: string, via: string, to: string) =>
   `linear-gradient(153.6deg, ${from} 14.286%, ${via} 53.571%, ${to} 85.714%)`
 
+/**
+ * Painéis dos estudos de caso. Cada imagem vai para o WebP em dois tamanhos
+ * (2000px e 900px) e o Vite resolve os endereços na hora do build.
+ */
+const caseStudyFiles = import.meta.glob('./assets/projetos/**/*.webp', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+}) as Record<string, string>
+
+export type ProjectImage = {
+  src: string
+  srcSet?: string
+  width: number
+  height: number
+}
+
+/**
+ * Monta src + srcset a partir do nome base: `<nome>-2000.webp` e `<nome>-900.webp`.
+ * As medidas são as da versão de 2000px e servem só para reservar a proporção.
+ */
+const panel = (project: string, name: string, width: number, height: number): ProjectImage => {
+  const url = (size: number) => {
+    const path = `./assets/projetos/${project}/${name}-${size}.webp`
+    const file = caseStudyFiles[path]
+    // Erro na carga do módulo: um nome errado aparece no dev, não numa imagem quebrada.
+    if (!file) throw new Error(`Imagem de projeto não encontrada: ${path}`)
+    return file
+  }
+
+  return { src: url(2000), srcSet: `${url(900)} 900w, ${url(2000)} 2000w`, width, height }
+}
+
+/** As chaves são as que o dicionário usa em `blocks[].images[].key`. */
+const sobrouImages = {
+  capa: panel('sobrou', '01-capa', 2000, 1125),
+  resultados: panel('sobrou', '10-resultados', 2000, 904),
+  antesDepoisFiado: panel('sobrou', '11-antes-depois-fiado', 2000, 1285),
+  antesDepoisInicio: panel('sobrou', '12-antes-depois-inicio', 2000, 1250),
+  telasPrimeiroUso: panel('sobrou', '06-telas-primeiro-uso', 2000, 1083),
+  telasDiaADia: panel('sobrou', '07-telas-dia-a-dia', 2000, 1083),
+  telasAnotar: panel('sobrou', '08-telas-anotar', 2000, 1377),
+  telasFiado: panel('sobrou', '09-telas-fiado', 2000, 1377),
+  telasCompletas: panel('sobrou', '17-telas-completas', 2000, 827),
+  evolucaoVisual: panel('sobrou', '13-evolucao-visual', 2000, 1368),
+  designSystem: panel('sobrou', '14-design-system', 2000, 874),
+  ilustracoes: panel('sobrou', '15-ilustracoes', 2000, 995),
+}
+
 export type ProjectVisual = {
   id: ProjectId
   /** Endereço da página do projeto: /projetos/<slug> */
@@ -47,13 +96,33 @@ export type ProjectVisual = {
   /** Fundo da arte do card: gradiente ou cor chapada. */
   background: string
   /** Arte do card na home: o fundo com o logo por cima. */
-  art: { src: string; width: number; height: number }
+  art: ProjectImage & {
+    /** Imagem que preenche o card inteiro, em vez de um logo centralizado. */
+    fill?: boolean
+  }
   /** Imagem grande da página do projeto. Sem ela, a página reusa a arte do card. */
-  cover?: { src: string; width: number; height: number }
+  cover?: ProjectImage
+  /** Protótipo navegável; sem link, o botão "Ver protótipo" não aparece. */
+  prototypeUrl?: string
+  /** Painéis dos blocos, achados pela chave que o dicionário cita. */
+  images?: Record<string, ProjectImage>
 }
 
 /** A ordem aqui é a ordem em que os cards aparecem na home. */
 export const projectVisuals: ProjectVisual[] = [
+  {
+    id: 'sobrou',
+    slug: 'sobrou',
+    year: '2026',
+    next: 'bikcraft',
+    // Azul do próprio painel da capa: as faixas do card somem dentro dele.
+    background: '#2340d6',
+    art: { ...sobrouImages.capa, fill: true },
+    cover: sobrouImages.capa,
+    prototypeUrl:
+      'https://www.figma.com/proto/6doqsPRYbCMCzZGv1Vdot8/App-financeiro-para-autonomos?node-id=103-4331&p=f&viewport=531%2C233%2C0.17&t=8KQ3wJEEHCK2dbOk-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=103%3A4331&show-proto-sidebar=1&page-id=103%3A4330',
+    images: sobrouImages,
+  },
   {
     id: 'bikcraft',
     slug: 'bikcraft',
@@ -85,7 +154,7 @@ export const projectVisuals: ProjectVisual[] = [
     id: 'smartly',
     slug: 'smartly-brasil',
     year: '2026',
-    next: 'bikcraft',
+    next: 'sobrou',
     // Único card com fundo chapado: o logo é escuro e pede superfície clara.
     background: '#f1f1f1',
     art: { src: logoSmartly, width: 400, height: 197 },

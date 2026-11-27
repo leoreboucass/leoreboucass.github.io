@@ -7,8 +7,8 @@ import iconLinkedin from '../assets/icon-linkedin-24.svg'
 import iconWhatsapp from '../assets/icon-whatsapp.svg'
 
 /**
- * Contato da home: três canais diretos, sem formulário.
- * O formulário continua nas páginas de projeto, onde o Figma o mantém.
+ * Três canais diretos, sem formulário. Fecha a home e também as páginas de
+ * projeto que já usam o template novo — é o "Fale comigo" do layout.
  */
 export default function ContactChannels() {
   const { t } = useI18n()

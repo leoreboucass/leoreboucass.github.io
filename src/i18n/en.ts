@@ -43,34 +43,42 @@ export const en: Dictionary = {
 
   projectsSection: {
     eyebrow: '// Projects',
-    title: 'Clear design. Flawless execution.',
+    title: 'My selected projects.',
     lead: 'Selected projects showing how ideas turn into modern, functional websites — with a well-defined concept, good design, and an implementation that holds up on any screen.',
   },
 
   projects: {
     bikcraft: {
-      tag: 'Web Design',
+      tag: 'Web Design, UI Design, HTML & CSS',
       title: 'Bikcraft',
       description: 'A course project for a concept store selling handcrafted and electric bikes.',
       artAlt: 'Bikcraft logo',
     },
     pulsar: {
-      tag: 'Web Design, Redesign',
+      tag: 'Web Design, UI Design, Landing page, Concept project',
       title: 'Pulsar X2 Bruce Lee ed.',
       description: 'A modern, minimal page presenting the Pulsar X2 mouse in its limited Bruce Lee edition.',
       artAlt: 'Pulsar and Bruce Lee logos',
     },
     ckAutoCare: {
-      tag: 'Mobile Design, Web Design',
+      tag: 'UX Design, UI Design, App and website, Information architecture',
       title: 'CK Auto Care',
       description: 'An app and website for booking car repair, washing, and detailing services.',
       artAlt: 'CK Auto Care logo',
     },
     smartly: {
-      tag: 'Mobile App, Design System',
+      tag: 'UI Design, Design System, Mobile app, IoT',
       title: 'SmartLy Brasil',
       description: 'A home and building automation app for smart devices.',
       artAlt: 'SmartLy logo',
+    },
+    sobrou: {
+      tag: 'UX Research, UI Design, Usability testing, Android',
+      title: 'Sobrou',
+      description:
+        'An app for side-hustle sellers to see how much the business actually left them each month. Research, UI, and testing with 6 people.',
+      artAlt:
+        'Three screens of the Sobrou app on a blue background: Credit, Home with R$ 188.00 left over in November, and New sale.',
     },
   },
 
@@ -95,7 +103,8 @@ export const en: Dictionary = {
   services: {
     ux: {
       title: 'UX & Structure',
-      description: 'Flows, screen architecture, and wireframes, so the product makes sense before it gets any colour.',
+      description:
+        'Research, flows, screen architecture, wireframes, and testing, so the product makes sense before it gets any colour.',
     },
     ui: {
       title: 'UI Design in Figma',
@@ -154,6 +163,7 @@ export const en: Dictionary = {
     lead: 'A short timeline of the teams and projects I have worked on, and what I actually delivered.',
     cta: 'View my LinkedIn profile',
     educationTitle: 'Education',
+    certificate: (course: string) => `View the ${course} certificate`,
   },
 
   experience: [
@@ -188,11 +198,27 @@ export const en: Dictionary = {
 
   education: [
     { course: 'Computer Science — UNICURITIBA', period: '2022 — In progress' },
-    { course: 'Google UX Design — Coursera', period: 'In progress' },
-    { course: 'Neuroscience Applied to UX — UDEMY', period: '2026' },
-    { course: 'Information Architecture: From Research to Final Delivery — UDEMY', period: '2026' },
-    { course: 'UX Writing — ENAP', period: '2025' },
-    { course: 'Advanced UI Design — Origamid', period: '2023' },
+    {
+      course: 'Google UX Design — Coursera',
+      period: '2026',
+      certificate: '/certificados/google-ux-design-coursera.pdf',
+    },
+    {
+      course: 'Neuroscience Applied to UX — UDEMY',
+      period: '2026',
+      certificate: '/certificados/neurociencia-aplicada-a-ux-udemy.pdf',
+    },
+    {
+      course: 'Information Architecture: From Research to Final Delivery — UDEMY',
+      period: '2026',
+      certificate: '/certificados/arquitetura-de-informacao-udemy.pdf',
+    },
+    { course: 'UX Writing — ENAP', period: '2025', certificate: '/certificados/ux-writing-enap.pdf' },
+    {
+      course: 'Advanced UI Design — Origamid',
+      period: '2023',
+      certificate: '/certificados/ui-design-avancado-origamid.pdf',
+    },
   ],
 
   contactHome: {
@@ -249,6 +275,7 @@ export const en: Dictionary = {
     category: 'Category',
     role: 'Role',
     year: 'Year',
+    prototype: 'View prototype',
     next: 'Next project',
     view: 'View project',
     notFound: {
@@ -265,7 +292,6 @@ export const en: Dictionary = {
       coverAlt:
         'Bikcraft home page, with the headline “bicicletas feitas sob medida” on a black background and a photo of a dark bicycle on the right',
       description: [
-        'Product design for the app that centralises control of lighting, heating, sensors, panels, scenes, and voice assistant integrations. I was the sole UI/UX Designer on the product for three years, responsible for every new feature shipped in that period, from the design system to the flows.',
         'I built the interface with semantic HTML and plain CSS, using CSS Grid for the main structures and a variable system for colours and spacing. The contact and quote forms use native validation with accessible focus states, and the icons are inline SVGs to cut down on requests. JavaScript handles the mobile menu and the entrance animations as you scroll.',
       ],
     },
@@ -297,6 +323,183 @@ export const en: Dictionary = {
       coverAlt: 'SmartLy logo on a light grey background',
       description: [
         'Product design for the app that centralises control of lighting, heating, sensors, panels, scenes, and voice assistant integrations. I was the sole UI/UX Designer on the product for three years, responsible for every new feature shipped in that period, from the design system to the flows.',
+      ],
+    },
+    sobrou: {
+      category: 'UX Research, UI Design',
+      role: 'Product Designer',
+      coverAlt:
+        'Three screens of the Sobrou app on a blue background: Credit, Home with R$ 188.00 left over in November, and New sale.',
+      description: [
+        'An Android app for side-hustle sellers to find out how much the business left them at the end of the month, without a spreadsheet. The project went through research, definition, wireframes, high fidelity, and two rounds of usability testing with 6 people, which cut the time to log a paid credit sale from 72 to 16 seconds.',
+      ],
+      blocks: [
+        {
+          label: '// The challenge',
+          title: 'Selling is easy. Knowing what is left over is not.',
+          paragraphs: [
+            'Camila sells brownies to her colleagues in her spare time, around a full-time job. She wrote everything down in a notebook and stopped when sales dropped. With the business money mixed in with the household money, she had no idea how much was left at the end of the month and ended up needing a bank loan.',
+            'Hers is not an isolated case: 61% of small businesses pay company expenses from a personal account (Sebrae). The apps I reviewed do not help: personal finance apps do not understand sales, and sales apps do not record expenses.',
+          ],
+        },
+        {
+          label: '// Research',
+          title: 'The real competitor is the notebook.',
+          paragraphs: [
+            'I ran one in-depth interview with a brownie seller, cross-checked it against Sebrae data, and reviewed Organizze, Kyte, and Mobills in her shoes. Only 1 in 5 small businesses uses an app; the rest keep track in a notebook, in a spreadsheet, or in their head.',
+            'Because it was a single interview, the findings point to directions, not patterns.',
+          ],
+          stats: [
+            { value: '61%', label: 'pay business expenses from a personal account' },
+            { value: '5 in 10', label: 'have poor financial control' },
+            { value: '0 of 3', label: 'apps reviewed show the business profit clearly' },
+          ],
+        },
+        {
+          label: '// Process',
+          title: 'How I got to this design.',
+          steps: [
+            {
+              title: 'Research and competitors',
+              description:
+                'One in-depth interview, Sebrae data, and a heuristic review of 3 apps in the persona’s shoes.',
+            },
+            {
+              title: 'Definition',
+              description:
+                'Proto-persona, journey, “how might we” questions, 5 design principles, and time targets for the test.',
+            },
+            {
+              title: 'Ideation',
+              description:
+                '20 ideas ranked by impact and effort; the MVP kept selling, spending, seeing what is left, and managing credit.',
+            },
+            {
+              title: 'Wireframes and alternatives',
+              description: 'Five low-fidelity flows and four versions of the home screen before picking one.',
+            },
+            {
+              title: 'Testing and iteration',
+              description: 'Two rounds with 3 people each; the first found the problem, the second confirmed the fix.',
+            },
+            {
+              title: 'Identity and handoff',
+              description:
+                'A visual direction of its own, a token-based design system, illustrations, and a development spec.',
+            },
+          ],
+        },
+        {
+          label: '// Testing',
+          title: 'What worked, and what got stuck.',
+          paragraphs: [
+            'In the first round, 22 of 24 tasks were completed without help and the first sale took 15 seconds (the target was 60). There was a single weak spot: logging that someone had paid off their credit took a median of 72 seconds, with an ease score of 4 out of 7. One participant created a new sale thinking she was recording the payment.',
+          ],
+          images: [
+            {
+              key: 'resultados',
+              alt: 'Bar chart: receiving a credit payment dropped from 72 to 16 seconds and the quick sale from 5 to 4 seconds; cards showing 22 of 24 tasks without help, 15 s for the first sale, 4.5 times faster, and 1 term that caused confusion.',
+              caption: 'Two rounds of testing, 3 people in each.',
+            },
+          ],
+        },
+        {
+          label: '// Before and after',
+          title: 'One fix, measured again.',
+          paragraphs: [
+            'I put a “Received” button next to “Remind” for each person in the credit list, plus a shortcut on the credit sale screen for anyone arriving the wrong way. With 3 new people, the task dropped to 16 seconds and the score rose to 7.',
+            'With 3 people per round there is no statistical significance, but the change is large and consistent.',
+          ],
+          images: [
+            {
+              key: 'antesDepoisFiado',
+              alt: 'Before and after of the Credit tab and the credit sale: afterwards, each person has a Received button and the credit sale has a link to Received payment.',
+              caption: 'Before and after: credit.',
+            },
+            {
+              key: 'antesDepoisInicio',
+              alt: 'Before and after of Home and the quick sale: afterwards, Received and Expenses have arrows and the chip shows 1× with a hint.',
+              caption: 'Before and after: Home and the quick sale.',
+            },
+          ],
+        },
+        {
+          label: '// Screens',
+          title: 'From first use to credit.',
+          paragraphs: [
+            '36 app screens in high fidelity, including profile, editing, partial payment, notification, restore, and dark theme, with a clickable prototype in Figma.',
+          ],
+          images: [
+            {
+              key: 'telasPrimeiroUso',
+              alt: 'Five first-use screens: welcome, empty Home with first steps, first sale, sale recorded, and the prompt to sign in with a Google account.',
+              caption: 'First use.',
+            },
+            {
+              key: 'telasDiaADia',
+              alt: 'Five day-to-day screens: Home, a slow month, hidden values, a quick sale recorded, and the records for the month.',
+              caption: 'Day to day.',
+            },
+            {
+              key: 'telasAnotar',
+              alt: 'Four screens for recording: new sale, credit sale, choosing who bought, and new expense.',
+              caption: 'Recording a sale and an expense.',
+            },
+            {
+              key: 'telasFiado',
+              alt: 'Four credit screens: who owes what, a reminder over WhatsApp, choosing who paid, and confirming the payment.',
+              caption: 'Credit: reminding and receiving.',
+            },
+            {
+              key: 'telasCompletas',
+              alt: 'Seven screens: profile and settings, edit a sale, partial payment, a reminder notification on the lock screen, restore records, and Home and Credit in dark theme.',
+              caption: 'New screens and dark theme.',
+            },
+          ],
+        },
+        {
+          label: '// Decisions',
+          title: 'Decisions worth highlighting.',
+          leadIns: [
+            {
+              lead: 'Credit stays out of what is left over.',
+              rest: 'A credit sale shows up as “to receive” and only counts towards the month once it is paid. Competitors add up money that is not in hand yet.',
+            },
+            {
+              lead: 'Nothing is mandatory on the way in.',
+              rest: 'First use lands on Home, with optional suggestions; the Google account is only requested on the third record, when losing the data starts to hurt.',
+            },
+            {
+              lead: 'The test targets became acceptance criteria.',
+              rest: 'The development spec uses the measured times as limits: logging a paid credit sale in under 30 seconds, for example.',
+            },
+          ],
+          stats: [
+            { value: '72 → 16 s', label: 'to log a paid credit sale' },
+            { value: '4.0 → 7.0', label: 'on the ease score for that task' },
+            { value: '15 s', label: 'to record the first sale' },
+          ],
+        },
+        {
+          label: '// Takeaways',
+          title: 'What I learned.',
+          leadIns: [
+            {
+              lead: 'Understanding is not the same as being able to do it.',
+              rest: 'The test showed that people read the credit figures correctly but got stuck when it came to recording the payment. Testing comprehension alone would have hidden the biggest problem.',
+            },
+            {
+              lead: 'Fewer participants, more rounds.',
+              rest: 'Two rounds of 3 people, with one change in between, taught me more than a single round of 6 would have.',
+            },
+            {
+              lead: 'Identity comes from the product.',
+              rest: 'The best visual idea came from what the app does (recording), not from a style reference.',
+            },
+          ],
+          footnote:
+            'One in-depth interview, proto-personas as hypotheses, and 6 test participants in total. The numbers show direction, not statistical validity.',
+        },
       ],
     },
   },

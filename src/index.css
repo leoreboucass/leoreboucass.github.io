@@ -48,6 +48,12 @@
   --text-project--letter-spacing: -0.03em;
   --text-project--font-weight: 800;
 
+  /* Título dos blocos da página de projeto: entre o h2 das seções e o card. */
+  --text-block: clamp(1.5rem, 2.4vw, 28px);
+  --text-block--line-height: 1.22;
+  --text-block--letter-spacing: -0.025em;
+  --text-block--font-weight: 800;
+
   --text-eyebrow: 12px;
   --text-eyebrow--line-height: 1.4;
   --text-eyebrow--letter-spacing: 1.92px;

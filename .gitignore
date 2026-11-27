@@ -4,5 +4,4 @@ dist-ssr
 *.local
 .DS_Store
 *.log
-.claude/settings.local.json
 README.md
